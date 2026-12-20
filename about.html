@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- lang="en" tells browsers and screen readers which language the page uses -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: makes the layout fit phone screens instead of zooming out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Padma Vana</title>
+  <meta name="description" content="The story, values and artisans behind Padma Vana.">
+  <!-- Google Fonts: Playfair Display (headings) and Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <!-- FontAwesome icon library from a CDN (needs an internet connection) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Runs before the page is drawn, so the saved theme and gradient never flash -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        r.classList.add("theme-" + (localStorage.getItem("pb-theme") || "rose"));
+        if (localStorage.getItem("pb-dark") !== "false") r.classList.add("dark-mode");
+        r.setAttribute("data-gradient", localStorage.getItem("pb-gradient") || "dusk");
+      } catch (e) {
+        r.classList.add("theme-rose", "dark-mode");
+        r.setAttribute("data-gradient", "dusk");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Skip link: lets keyboard users jump straight past the navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- header with role="banner" is the site-wide top landmark -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html" aria-label="Padma Vana, home"><i class="fa-solid fa-spa" aria-hidden="true"></i> Padma Vana</a>
+      <!-- aria-label names this navigation so screen readers can tell it apart from the footer nav -->
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" type="button" aria-label="Shopping cart"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="cart-badge" id="cart-count" aria-live="polite">0</span></button>
+        <a class="btn btn-primary btn-sm" href="contact.html">Book Consultation</a>
+        <!-- aria-expanded is flipped by script.js so assistive tech knows if the menu is open -->
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner" aria-labelledby="page-title">
+      <svg style="right:6%;top:10px" class="botanical hide-sm sway" width="90" height="170" viewBox="0 0 120 220" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M60 215 C58 160 64 100 60 10"/><path d="M60 170 C30 160 20 135 22 110 C48 118 58 145 60 170Z"/><path d="M60 140 C90 128 100 104 96 80 C70 90 62 115 60 140Z"/><path d="M60 100 C36 92 28 70 32 50 C52 58 60 78 60 100Z"/><path d="M60 62 C80 54 86 36 82 20 C66 28 60 44 60 62Z"/></svg>
+      <div class="container">
+        <!-- breadcrumbs: aria-label names the trail, aria-current marks the page you are on -->
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">About</li></ol></nav>
+        <h1 id="page-title">Our Story, Roots &amp; Craftsmanship</h1>
+        <p>A small studio, a handful of farms, and a lot of patience.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="story-title">
+      <div class="container split">
+        <article>
+          <h2 id="story-title">From Seed to Bloom</h2>
+          <p>In 2014, master florist hanuman ji left a hotel design team with a bucket of lotus stems and jasmine and a rented workshop. Her idea was simple: flowers should look like they grew where they are placed.</p>
+          <p>A decade later we still buy from the same small farms, still tie each bouquet by hand, and still deliver in our own vans. Growing slowly has let us stay close to the people who grow, arrange and receive our flowers.</p>
+          <a class="btn btn-outline" href="contact.html">Visit the studio</a>
+        </article>
+        <figure style="margin:0"><div class="media tone-2" style="aspect-ratio:4/3;border-radius:14px"><i class="fa-solid fa-store" aria-hidden="true"></i><img src="images/workshop.jpg" alt="Meera arranging flowers in the Padma Vana workshop" loading="lazy"></div><figcaption class="status-line" style="margin-top:.6rem">Meera at the workshop bench, early morning.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section section--alt values" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-head"><h2 id="values-title">What We Care About</h2></div>
+        <div class="grid grid--4">
+        <article class="card"><div class="card-body"><div class="icon-circle"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div><h3>Sustainable Sourcing</h3><p>Seasonal stems from farms within 150 miles, with no floral foam.</p></div></article>
+        <article class="card"><div class="card-body"><div class="icon-circle"><i class="fa-solid fa-people-roof" aria-hidden="true"></i></div><h3>Community Roots</h3><p>We hire locally and donate leftover blooms to care homes weekly.</p></div></article>
+        <article class="card"><div class="card-body"><div class="icon-circle"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></div><h3>Handcrafted Quality</h3><p>Each piece is conditioned, designed and tied by hand.</p></div></article>
+        <article class="card"><div class="card-body"><div class="icon-circle"><i class="fa-solid fa-palette" aria-hidden="true"></i></div><h3>Floral Artistry</h3><p>Colour, texture and movement guide every composition.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head"><h2 id="team-title">Meet Our Artisans</h2></div>
+        <div class="grid grid--3">
+        <article class="card">
+          <div class="media tone-2" ><i class="fa-solid fa-user" aria-hidden="true"></i><img src="images/team-meera.jpg" alt="Portrait of hanuman ji" loading="lazy"></div>
+          <div class="card-body"><h3>hanuman ji</h3><p><strong>Lead universe Designer</strong></p><p>Founder and master florist. Meera trained in Paris and Jaipur and still arranges every bridal bouquet herself.</p><span class="chip"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Favourite: Garden rose</span></div>
+        </article>
+        <article class="card">
+          <div class="media tone-2" ><i class="fa-solid fa-user" aria-hidden="true"></i><img src="images/team-arjun.jpg" alt="Portrait of Arjun Rao" loading="lazy"></div>
+          <div class="card-body"><h3>Arjun Rao</h3><p><strong>Senior Botanical Artist</strong></p><p>Arjun forages and dries seasonal material, and shapes our sculptural installations.</p><span class="chip"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Favourite: Dahlia</span></div>
+        </article>
+        <article class="card">
+          <div class="media tone-2" ><i class="fa-solid fa-user" aria-hidden="true"></i><img src="images/team-priya.jpg" alt="Portrait of Priya Nair" loading="lazy"></div>
+          <div class="card-body"><h3>Priya Nair</h3><p><strong>Event Florist</strong></p><p>Priya leads on-site styling for weddings, from first sketch to final stem.</p><span class="chip"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Favourite: Ranunculus</span></div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head"><h2 id="gallery-title">Studio &amp; Farm Gallery</h2><p>Behind the scenes, from the field to the finished bouquet.</p></div>
+        <!-- CSS columns create the masonry effect: items flow down each column -->
+        <div class="gallery">
+        <figure><div class="media " style="aspect-ratio:3/4"><i class="fa-solid fa-store" aria-hidden="true"></i><img src="images/gallery-1.jpg" alt="The flower studio" loading="lazy"></div><figcaption>The flower studio</figcaption></figure>
+        <figure><div class="media tone-2" style="aspect-ratio:4/3"><i class="fa-solid fa-tractor" aria-hidden="true"></i><img src="images/gallery-2.jpg" alt="Partner farm, early morning" loading="lazy"></div><figcaption>Partner farm, early morning</figcaption></figure>
+        <figure><div class="media tone-3" style="aspect-ratio:1/1"><i class="fa-solid fa-scissors" aria-hidden="true"></i><img src="images/gallery-3.jpg" alt="Stripping and conditioning stems" loading="lazy"></div><figcaption>Stripping and conditioning stems</figcaption></figure>
+        <figure><div class="media " style="aspect-ratio:3/4"><i class="fa-solid fa-spa" aria-hidden="true"></i><img src="images/gallery-4.jpg" alt="Styling a bridal bouquet" loading="lazy"></div><figcaption>Styling a bridal bouquet</figcaption></figure>
+        <figure><div class="media tone-2" style="aspect-ratio:4/3"><i class="fa-solid fa-seedling" aria-hidden="true"></i><img src="images/gallery-5.jpg" alt="Dahlia rows in August" loading="lazy"></div><figcaption>Dahlia rows in August</figcaption></figure>
+        <figure><div class="media tone-3" style="aspect-ratio:1/1"><i class="fa-solid fa-box-open" aria-hidden="true"></i><img src="images/gallery-6.jpg" alt="Packing deliveries" loading="lazy"></div><figcaption>Packing deliveries</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="miles-title">
+      <div class="container">
+        <div class="section-head"><h2 id="miles-title">Press &amp; Milestones</h2></div>
+        <ol class="timeline" tabindex="0" aria-label="Milestones timeline, scrollable">
+        <li><strong>2014</strong><h3 style="font-size:1.05rem">Studio opens</h3><p>Meera founds Padma Vana in a small rented workshop.</p></li>
+        <li><strong>2016</strong><h3 style="font-size:1.05rem">First farm partnership</h3><p>We begin buying directly from two local growers.</p></li>
+        <li><strong>2018</strong><h3 style="font-size:1.05rem">Best Local Florist</h3><p>Voted best florist in our readers&rsquo; choice poll.</p></li>
+        <li><strong>2021</strong><h3 style="font-size:1.05rem">Eco-Certified Florist Award</h3><p>Recognised for foam-free, compost-friendly practice.</p></li>
+        <li><strong>2025</strong><h3 style="font-size:1.05rem">Second studio and school</h3><p>Opened a workshop space for floral classes.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- aside: supporting content that is not part of the main page flow (the look customizer) -->
+  <aside class="customizer" aria-label="Look customizer">
+    <button class="customizer-toggle" id="customizer-toggle" type="button" aria-expanded="false" aria-controls="customizer-panel" aria-label="Customize colours and gradient"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>
+    <div class="customizer-panel" id="customizer-panel" hidden>
+      <h2>Make it yours</h2>
+      <p class="panel-label" id="accent-label">Accent colour</p>
+      <div class="swatches" role="group" aria-labelledby="accent-label">
+        <button class="swatch" type="button" data-theme="rose" style="background:#D47A83" aria-label="Blush Rose" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-theme="lavender" style="background:#8C7AA9" aria-label="Lavender Mist" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme="peach" style="background:#E5906D" aria-label="Peach Sorbet" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme="sage" style="background:#698269" aria-label="Sage Garden" aria-pressed="false"></button>
+      </div>
+      <p class="panel-label" id="grad-label">Background gradient</p>
+      <div class="swatches wrap" role="group" aria-labelledby="grad-label">
+        <button class="swatch gradient" type="button" data-gradient="dusk" style="background:linear-gradient(135deg,#1A0B2E,#8E2A5E)" aria-label="Lotus Dusk" aria-pressed="true"></button>
+        <button class="swatch gradient" type="button" data-gradient="ember" style="background:linear-gradient(135deg,#1B0A12,#B8431F)" aria-label="Marigold Ember" aria-pressed="false"></button>
+        <button class="swatch gradient" type="button" data-gradient="pond" style="background:linear-gradient(135deg,#04201F,#1F7A5C)" aria-label="Emerald Pond" aria-pressed="false"></button>
+        <button class="swatch gradient" type="button" data-gradient="saffron" style="background:linear-gradient(135deg,#1C0F05,#B45309)" aria-label="Saffron Glow" aria-pressed="false"></button>
+        <button class="swatch gradient" type="button" data-gradient="midnight" style="background:linear-gradient(135deg,#0A0F2C,#7B2D8E)" aria-label="Midnight Bloom" aria-pressed="false"></button>
+        <button class="swatch gradient" type="button" data-gradient="solid" style="background:#22122D" aria-label="Solid colour" aria-pressed="false"></button>
+      </div>
+      <div class="mode-row"><span id="dark-label">Dark mode</span><!-- role="switch" + aria-checked = an accessible on/off toggle --><button class="switch" id="dark-switch" type="button" role="switch" aria-checked="true" aria-labelledby="dark-label"></button></div>
+      <p class="status-line" id="theme-status" aria-live="polite">Current Accent: Blush Rose</p>
+      <p class="status-line" id="gradient-status" aria-live="polite">Current Gradient: Lotus Dusk</p>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section aria-labelledby="f-about">
+        <h2 id="f-about">Padma Vana</h2>
+        <p>A boutique florist handcrafting seasonal arrangements since 2014.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p" aria-hidden="true"></i></a>
+        </div>
+      </section>
+      <section aria-labelledby="f-visit">
+        <h2 id="f-visit">Visit the studio</h2>
+        <!-- <address> marks up contact details for the nearest article or page -->
+        <address>24 Orchard Lane<br>Willow Creek, CA 90210<br><a href="tel:+15550142290">(555) 014-2290</a><br><a href="mailto:hello@padmavana.example">hello@padmavana.example</a></address>
+      </section>
+      <section aria-labelledby="f-hours">
+        <h2 id="f-hours">Opening hours</h2>
+        <ul><li>Mon to Fri: 9am to 6pm</li><li>Saturday: 9am to 5pm</li><li>Sunday: 10am to 4pm</li></ul>
+      </section>
+      <nav aria-label="Footer navigation">
+        <h2>Explore</h2>
+        <ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </nav>
+    </div>
+    <p class="copyright">&copy; 2026 Padma Vana. Made with care and fresh flowers.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
